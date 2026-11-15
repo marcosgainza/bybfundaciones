@@ -201,6 +201,7 @@ import { site } from '../data/site';
         `*Teléfono:* ${data.get('telefono') || '-'}%0A` +
         `*Ubicación de la obra:* ${data.get('ubicacion') || '-'}%0A` +
         `*Problema:* ${data.get('problema') || '-'}`;
+      (window as any).gtag?.('event', 'generate_lead', { method: 'formulario_whatsapp' });
       window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
       form.reset();
     });
