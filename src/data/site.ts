@@ -39,6 +39,16 @@ export const site = {
   },
 
   founders: ['B. Barbagelata', 'F. Barbagelata'],
+
+  // --- Meta (Facebook / Instagram Ads) ---
+  // pixelId: ID del conjunto de datos (Pixel) en el Administrador de eventos.
+  // domainVerification: código de la meta tag "facebook-domain-verification"
+  // que da Meta Business > Seguridad de la marca > Dominios.
+  // Mientras estén vacíos, el sitio no carga nada de Meta.
+  meta: {
+    pixelId: '1912024206836146',
+    domainVerification: '30pnfhvmzklu5g54b9ywe8oy30hraw',
+  },
 };
 
 export const services = [
