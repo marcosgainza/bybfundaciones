@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsappFloat from '../components/WhatsappFloat.astro';
+import { site } from '../data/site';
+
+const path = '/privacidad/';
+const title = `Política de privacidad · ${site.name}`;
+const description = `Cómo ${site.name} recopila, usa y protege los datos personales de quienes nos consultan.`;
+const updated = '24 de noviembre de 2026';
+---
+
+<Base title={title} description={description} path={path}>
+  <Header />
+  <main class="container pv">
+    <h1>Política de privacidad</h1>
+    <p class="pv-meta">Última actualización: {updated}</p>
+
+    <h2>Quiénes somos</h2>
+    <p>
+      {site.name} es una empresa de refuerzo de fundaciones y mejoramiento de suelos con base en {site.city},
+      Entre Ríos, Argentina. Contacto: <a href={`mailto:${site.email}`}>{site.email}</a> · {site.phoneDisplay}.
+    </p>
+
+    <h2>Qué datos recopilamos</h2>
+    <p>
+      Cuando nos consultás por este sitio, por WhatsApp, por Instagram o mediante un formulario de nuestros
+      anuncios en Facebook o Instagram, podemos recibir: tu nombre, número de teléfono, correo electrónico (si lo
+      indicás), la localidad de la propiedad y la descripción del problema que nos contás.
+    </p>
+    <p>
+      El sitio usa herramientas de medición (Google Analytics y el Píxel de Meta) que registran datos de navegación
+      anónimos o seudónimos, como páginas visitadas y clics, para medir el funcionamiento de nuestros anuncios.
+    </p>
+
+    <h2>Para qué los usamos</h2>
+    <ul>
+      <li>Responder tu consulta y contactarte por teléfono o WhatsApp.</li>
+      <li>Coordinar una evaluación técnica y preparar un presupuesto.</li>
+      <li>Medir y mejorar nuestra publicidad y nuestro sitio.</li>
+    </ul>
+    <p>No vendemos ni cedemos tus datos a terceros con fines comerciales.</p>
+
+    <h2>Con quién se comparten</h2>
+    <p>
+      Los datos se procesan mediante los servicios que usamos para comunicarnos y medir (Meta Platforms —Facebook,
+      Instagram, WhatsApp— y Google), según sus propias políticas de privacidad.
+    </p>
+
+    <h2>Cuánto tiempo los guardamos</h2>
+    <p>
+      Conservamos tus datos mientras dure la consulta o el trabajo y por el tiempo necesario para cumplir obligaciones
+      legales. Después los eliminamos.
+    </p>
+
+    <h2>Tus derechos</h2>
+    <p>
+      Según la Ley 25.326 de Protección de Datos Personales, podés pedir acceso, rectificación, actualización o
+      eliminación de tus datos escribiéndonos a <a href={`mailto:${site.email}`}>{site.email}</a>. La Agencia de
+      Acceso a la Información Pública, órgano de control de la Ley 25.326, atiende las denuncias y reclamos
+      relacionados con el incumplimiento de las normas sobre protección de datos personales.
+    </p>
+
+    <h2>Cambios</h2>
+    <p>Podemos actualizar esta política. La versión vigente es siempre la publicada en esta página.</p>
+  </main>
+  <Footer />
+  <WhatsappFloat />
+</Base>
+
+<style>
+  .pv {
+    max-width: 760px;
+    padding-block: clamp(40px, 6vw, 80px);
+    line-height: 1.65;
+  }
+  .pv h1 {
+    font-weight: 800;
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: -0.02em;
+  }
+  .pv-meta {
+    opacity: 0.7;
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .pv h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 32px;
+    margin-bottom: 8px;
+  }
+  .pv p,
+  .pv ul {
+    margin-top: 10px;
+  }
+  .pv ul {
+    padding-left: 20px;
+    list-style: disc;
+  }
+  .pv a {
+    text-decoration: underline;
+  }
+</style>
