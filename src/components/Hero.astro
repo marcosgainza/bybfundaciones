@@ -10,15 +10,27 @@ import { withBase } from '../lib/url';
 
     <div class="hero-media">
       <div class="hero-frame">
+        <!-- Escritorio: video horizontal (16:9) -->
         <video
-          class="hero-video"
+          class="hero-video hero-video--h"
           controls
           playsinline
           preload="metadata"
-          poster={withBase('/assets/video/metodo-inyeccion-controlada.jpg') + '?v=17'}
+          poster={withBase('/assets/video/metodo-inyeccion-controlada.jpg') + '?v=18'}
           aria-label="Video: método de inyección controlada para estabilizar fundaciones, paso a paso"
         >
-          <source src={withBase('/assets/video/metodo-inyeccion-controlada.mp4') + '?v=17'} type="video/mp4" />
+          <source src={withBase('/assets/video/metodo-inyeccion-controlada.mp4') + '?v=18'} type="video/mp4" />
+        </video>
+        <!-- Celular: video vertical (9:16). Solo se muestra uno de los dos según el ancho -->
+        <video
+          class="hero-video hero-video--v"
+          controls
+          playsinline
+          preload="none"
+          poster={withBase('/assets/video/metodo-inyeccion-controlada-vertical.jpg') + '?v=1'}
+          aria-label="Video: método de inyección controlada para estabilizar fundaciones, paso a paso"
+        >
+          <source src={withBase('/assets/video/metodo-inyeccion-controlada-vertical.mp4') + '?v=1'} type="video/mp4" />
         </video>
       </div>
       <div class="hero-chip">
@@ -199,6 +211,10 @@ import { withBase } from '../lib/url';
     aspect-ratio: 16 / 9;
     background: var(--navy);
   }
+  .hero-video--v {
+    display: none;
+    aspect-ratio: 9 / 16;
+  }
   /* Arriba a la derecha: abajo a la izquierda tapaba los controles del video */
   .hero-chip {
     position: absolute;
@@ -227,6 +243,17 @@ import { withBase } from '../lib/url';
     .hero-media,
     .hero-bottom {
       width: 100%;
+    }
+    /* En celu va el video vertical, centrado y sin pasar el 78% del alto de pantalla */
+    .hero-video--h {
+      display: none;
+    }
+    .hero-video--v {
+      display: block;
+    }
+    .hero-frame {
+      width: min(100%, calc(78svh * 9 / 16));
+      margin-inline: auto;
     }
     /* En celu el video es chico: el chip va debajo, no encima */
     .hero-chip {
